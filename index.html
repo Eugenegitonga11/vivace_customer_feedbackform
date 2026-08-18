@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf6ef">
+<meta name="theme-color" content="#2b2019">
 <title>Thank you for visiting — Vivace</title>
 <meta name="description" content="Thank you for visiting Vivace. Share your feedback and help us improve.">
 <meta name="robots" content="noindex">
@@ -28,6 +28,7 @@
     --cream:#faf6ef;
     --paper:#fffdf9;
     --espresso:#2b2019;
+    --espresso-deep:#1d1510;
     --terracotta:#c4714b;
     --gold:#c9a227;
 
@@ -35,6 +36,9 @@
     --ink-40:rgba(43,32,25,.42);
     --rule:rgba(43,32,25,.11);
     --rule-soft:rgba(43,32,25,.07);
+
+    --on-dark:rgba(250,246,239,.72);
+    --on-dark-soft:rgba(250,246,239,.42);
 
     --display:"Rethena","Cormorant Garamond",Georgia,"Times New Roman",serif;
     --accent:"Cormorant Garamond",Georgia,serif;
@@ -56,16 +60,6 @@
     text-rendering:optimizeLegibility;
   }
 
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    background:
-      radial-gradient(90vw 40vh at 50% -6%, rgba(201,162,39,.14), transparent 70%),
-      radial-gradient(80vw 38vh at 85% 104%, rgba(196,113,75,.10), transparent 72%);
-  }
-
   #confetti{
     position:fixed;
     inset:0;
@@ -75,199 +69,189 @@
     z-index:80;
   }
 
-  .shell{position:relative;z-index:2}
+  /* =========================================================
+     MOBILE FIRST — the two views stack
+     ========================================================= */
+  .split{position:relative}
 
-  /* ============ HERO ============ */
-  .hero{
-    min-height:100vh;
-    min-height:100dvh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:24px 16px calc(28px + env(safe-area-inset-bottom));
-  }
-
-  .card{
-    width:100%;
-    max-width:600px;
-    background:var(--paper);
-    border:1px solid var(--rule);
-    border-radius:3px;
-    overflow:hidden;
-    box-shadow:0 1px 2px rgba(43,32,25,.03),0 18px 44px -30px rgba(43,32,25,.4);
-  }
-
-  .crown{
+  /* ---------- view 1: the thank-you panel ---------- */
+  .brand-panel{
     position:relative;
     background:var(--espresso);
-    padding:30px 20px 26px;
+    color:var(--cream);
+    padding:44px 22px 46px;
     text-align:center;
     overflow:hidden;
   }
-  .crown::after{
+  /* Marble texture — Masud Merzaye on Unsplash (free licence).
+     Swap the URL below for a Vivace interior shot when you have one. */
+  .brand-panel::before{
     content:"";
     position:absolute;
-    left:0;right:0;bottom:0;
-    height:1px;
-    background:linear-gradient(90deg,transparent,rgba(201,162,39,.55),transparent);
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(180deg, rgba(43,32,25,.90), rgba(29,21,16,.94)),
+      url("https://images.unsplash.com/photo-1690049098415-29f96fca22c0?w=1600&q=70&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
   }
-  .crown img{
+  .brand-panel::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(80% 50% at 50% -10%, rgba(201,162,39,.26), transparent 70%),
+      radial-gradient(70% 45% at 90% 108%, rgba(196,113,75,.22), transparent 72%);
+  }
+  .brand-inner{position:relative;z-index:1}
+
+  .brand-panel img{
     display:block;
-    width:118px;
+    width:124px;
     height:auto;
     margin:0 auto;
     opacity:0;
     transform:scale(.94);
   }
-  .go .crown img{animation:seat .9s cubic-bezier(.2,1.2,.35,1) .15s forwards}
+  .go .brand-panel img{animation:seat .9s cubic-bezier(.2,1.2,.35,1) .15s forwards}
   @keyframes seat{to{opacity:1;transform:none}}
 
   .hair{
-    width:74px;
+    width:70px;
     height:1px;
-    margin:20px auto 0;
+    margin:22px auto 26px;
     background:linear-gradient(90deg,transparent,var(--gold),transparent);
     transform:scaleX(0);
   }
   .go .hair{animation:spread .9s cubic-bezier(.4,0,.2,1) .6s forwards}
   @keyframes spread{to{transform:scaleX(1)}}
 
-  .inner{padding:32px 22px 34px;text-align:center}
-
   .eyebrow{
     font-size:10px;
-    font-weight:400;
     letter-spacing:.2em;
     text-transform:uppercase;
-    color:var(--ink-40);
-    margin:0 0 16px;
+    color:var(--on-dark-soft);
+    margin:0 0 14px;
   }
   h1{
     font-family:var(--display);
     font-weight:400;
-    font-size:30px;
-    line-height:1.15;
+    font-size:31px;
+    line-height:1.14;
     letter-spacing:-.005em;
-    margin:0 0 16px;
+    margin:0 0 14px;
+    color:var(--cream);
   }
   h1 em{
     font-family:var(--accent);
     font-style:italic;
     font-weight:500;
-    color:var(--terracotta);
+    color:var(--gold);
   }
-  .lede{margin:0 auto;max-width:42ch;color:var(--ink-60)}
-
-  .rule{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    margin:28px 0 26px;
+  .lede{
+    margin:0 auto;
+    max-width:38ch;
+    font-size:14.5px;
+    color:var(--on-dark);
   }
-  .rule i{height:1px;width:56px;background:var(--rule)}
-  .rule b{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.75}
 
-  h2{
-    font-family:var(--display);
-    font-weight:400;
-    font-size:22px;
-    line-height:1.28;
-    margin:0 0 12px;
+  .brand-foot{
+    position:relative;
+    z-index:1;
+    margin-top:34px;
+    padding-top:22px;
+    border-top:1px solid rgba(250,246,239,.13);
+    font-size:11.5px;
+    line-height:1.9;
+    color:var(--on-dark-soft);
   }
-  .ask{margin:0 auto 26px;max-width:40ch;font-size:15px;color:var(--ink-60)}
-
-  .cta{
-    display:block;
-    width:100%;
-    padding:17px 22px;
-    font-family:var(--body);
-    font-size:13px;
-    font-weight:400;
-    letter-spacing:.11em;
+  .brand-foot .branches{
+    letter-spacing:.14em;
     text-transform:uppercase;
-    text-align:center;
-    text-decoration:none;
-    color:var(--paper);
-    background:var(--terracotta);
-    border:1px solid var(--terracotta);
-    border-radius:2px;
-    cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-    transition:background .25s ease,border-color .25s ease,transform .16s ease,box-shadow .25s ease;
+    font-size:10px;
   }
-  .cta:hover{
-    background:var(--espresso);
-    border-color:var(--espresso);
-    box-shadow:0 12px 26px -14px rgba(43,32,25,.7);
+  .brand-foot a{color:var(--on-dark);text-decoration:none;border-bottom:1px solid rgba(250,246,239,.18)}
+  .brand-foot a:hover{color:var(--gold);border-color:var(--gold)}
+  .brand-foot .sep{opacity:.4;padding:0 5px}
+  .brand-foot .legal{
+    margin-top:14px;
+    padding-top:13px;
+    border-top:1px solid rgba(250,246,239,.09);
+    font-size:10.5px;
+    line-height:1.75;
+    color:rgba(250,246,239,.32);
   }
-  .cta:active{transform:translateY(1px)}
-  .cta:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  .brand-foot .legal span{display:block}
+  .brand-foot .legal .credit a{
+    color:rgba(250,246,239,.5);
+    border-bottom-color:rgba(250,246,239,.14);
+  }
+  .brand-foot .legal .credit a:hover{color:var(--gold);border-color:var(--gold)}
+  .brand-panel .edge{display:none}
 
-  .timing{margin:14px 0 0;font-size:12.5px;color:var(--ink-40)}
-
-  .scroll-hint{
-    margin:22px 0 0;
-    font-size:11px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--ink-40);
-  }
-  .scroll-hint span{
-    display:block;
-    width:1px;
-    height:22px;
-    margin:8px auto 0;
-    background:linear-gradient(180deg,var(--rule),transparent);
+  /* ---------- view 2: the form ---------- */
+  .form-panel{
+    position:relative;
+    padding:0 0 calc(30px + env(safe-area-inset-bottom));
+    background:var(--cream);
   }
 
-  /* ============ FORM ============ */
-  .sheet{
-    padding:8px 16px 40px;
-    display:flex;
-    justify-content:center;
-  }
   .form-card{
-    width:100%;
-    max-width:600px;
+    position:relative;
     background:var(--paper);
-    border:1px solid var(--rule);
-    border-radius:3px;
-    padding:34px 22px 32px;
-    box-shadow:0 1px 2px rgba(43,32,25,.03),0 18px 44px -34px rgba(43,32,25,.34);
+    overflow:hidden;
+    box-shadow:0 -8px 30px -22px rgba(43,32,25,.5);
   }
 
-  .form-head{text-align:center;margin-bottom:26px}
+  /* angular corner accents */
+  .corner{
+    position:absolute;
+    width:96px;
+    height:96px;
+    pointer-events:none;
+    z-index:0;
+  }
+  .corner.tr{
+    top:0;right:0;
+    background:linear-gradient(200deg,var(--gold),var(--terracotta));
+    clip-path:polygon(100% 0,100% 100%,0 0);
+    opacity:.9;
+  }
+  .corner.bl{
+    bottom:0;left:0;
+    background:linear-gradient(20deg,var(--terracotta),var(--gold));
+    clip-path:polygon(0 100%,100% 100%,0 0);
+    opacity:.75;
+  }
+
+  .form-scroll{position:relative;z-index:1;padding:38px 22px 30px}
+
+  .form-head{margin-bottom:24px}
   .script{
     font-family:var(--accent);
     font-style:italic;
     font-weight:400;
-    font-size:31px;
-    line-height:1.1;
-    margin:0 0 8px;
-    color:var(--espresso);
+    font-size:32px;
+    line-height:1.08;
+    margin:0 0 6px;
   }
-  .form-head .kicker{
-    font-size:11px;
+  .kicker{
+    margin:0;
+    font-size:10.5px;
     letter-spacing:.24em;
     text-transform:uppercase;
     color:var(--ink-40);
-    margin:0;
   }
-  .form-head hr{
-    border:0;
-    height:1px;
-    background:var(--rule);
-    margin:22px 0 0;
-  }
+  .form-head hr{border:0;height:1px;background:var(--rule);margin:20px 0 0}
 
   .dear{font-weight:500;margin:0 0 4px;font-size:15px}
-  .intro{margin:0 0 22px;color:var(--ink-60);font-size:14.5px}
+  .intro{margin:0 0 20px;color:var(--ink-60);font-size:14.5px}
 
   .legend{
-    margin:0 0 8px;
-    padding:14px 16px;
+    margin:0;
+    padding:13px 15px;
     background:rgba(201,162,39,.07);
     border-left:2px solid var(--gold);
     font-size:13.5px;
@@ -280,53 +264,32 @@
     display:flex;
     align-items:center;
     gap:10px;
-    margin:20px 0 4px;
+    margin:20px 0 2px;
     font-size:11.5px;
     letter-spacing:.1em;
     text-transform:uppercase;
     color:var(--ink-40);
   }
-  .progress .bar{
-    flex:1;
-    height:2px;
-    background:var(--rule-soft);
-    overflow:hidden;
-  }
+  .progress .bar{flex:1;height:2px;background:var(--rule-soft);overflow:hidden}
   .progress .bar i{
-    display:block;
-    height:100%;
-    width:0;
+    display:block;height:100%;width:0;
     background:var(--gold);
     transition:width .4s cubic-bezier(.4,0,.2,1);
   }
 
-  .q{
-    padding:22px 0;
-    border-top:1px dotted rgba(43,32,25,.22);
-  }
-  .q:first-of-type{border-top:1px dotted rgba(43,32,25,.22)}
+  .q{padding:22px 0;border-top:1px dotted rgba(43,32,25,.22)}
+  .q fieldset{border:0;margin:0;padding:0}
   .q legend{
     display:block;
     font-size:14.5px;
     line-height:1.55;
     margin:0 0 14px;
     padding:0;
-    color:var(--espresso);
   }
-  .q fieldset{border:0;margin:0;padding:0}
   .q.missing legend{color:var(--terracotta)}
 
-  .scale{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:5px;
-  }
-  .scale input{
-    position:absolute;
-    opacity:0;
-    width:1px;height:1px;
-    pointer-events:none;
-  }
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .scale input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
   .scale label{
     display:flex;
     flex-direction:column;
@@ -337,47 +300,28 @@
     border:1px solid var(--rule);
     border-radius:3px;
     cursor:pointer;
-    background:transparent;
     -webkit-tap-highlight-color:transparent;
     transition:border-color .2s ease,background .2s ease,transform .14s ease;
   }
   .scale label:active{transform:scale(.96)}
   .scale svg{
-    width:27px;
-    height:27px;
-    display:block;
-    stroke:var(--ink-40);
-    fill:none;
-    stroke-width:1.4;
-    stroke-linecap:round;
+    width:27px;height:27px;display:block;
+    stroke:var(--ink-40);fill:none;stroke-width:1.4;stroke-linecap:round;
     transition:stroke .2s ease;
   }
-  .scale .num{
-    font-size:11px;
-    color:var(--ink-40);
-    line-height:1;
-    transition:color .2s ease;
-  }
-  .scale input:checked + label{
-    border-color:var(--gold);
-    background:rgba(201,162,39,.1);
-  }
+  .scale .num{font-size:11px;color:var(--ink-40);line-height:1;transition:color .2s ease}
+  .scale input:checked + label{border-color:var(--gold);background:rgba(201,162,39,.1)}
   .scale input:checked + label svg{stroke:var(--terracotta);stroke-width:1.7}
   .scale input:checked + label .num{color:var(--espresso)}
   .scale input:focus-visible + label{outline:2px solid var(--gold);outline-offset:2px}
   .q.missing .scale label{border-color:rgba(196,113,75,.45)}
 
   .comments{padding:24px 0 4px;border-top:1px dotted rgba(43,32,25,.22)}
-  .comments label{
-    display:block;
-    font-size:14.5px;
-    line-height:1.55;
-    margin-bottom:12px;
-  }
+  .comments label{display:block;font-size:14.5px;line-height:1.55;margin-bottom:12px}
   .comments .opt{color:var(--ink-40);font-size:12.5px}
   textarea{
     width:100%;
-    min-height:112px;
+    min-height:110px;
     padding:14px;
     font-family:var(--body);
     font-weight:300;
@@ -390,35 +334,55 @@
     resize:vertical;
     transition:border-color .2s ease,background .2s ease;
   }
-  textarea:focus{
-    outline:none;
-    border-color:var(--gold);
-    background:var(--paper);
-  }
+  textarea:focus{outline:none;border-color:var(--gold);background:var(--paper)}
   textarea::placeholder{color:var(--ink-40)}
 
-  .submit-row{margin-top:26px}
   .form-error{
-    margin:14px 0 0;
+    margin:0;
+    padding:0 22px;
     font-size:13px;
     color:var(--terracotta);
-    min-height:19px;
+    min-height:0;
     text-align:center;
+    position:relative;
+    z-index:1;
   }
-  .cta[disabled]{opacity:.55;cursor:default;pointer-events:none}
+  .form-error:not(:empty){padding:14px 22px 0}
 
-  /* ============ SUCCESS ============ */
-  .done{display:none;text-align:center;padding:10px 0 4px}
+  /* full-width dark submit bar */
+  .submit-bar{
+    position:relative;
+    z-index:1;
+    display:block;
+    width:100%;
+    margin-top:26px;
+    padding:20px 22px;
+    font-family:var(--body);
+    font-size:13px;
+    font-weight:400;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--cream);
+    background:var(--espresso);
+    border:0;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .25s ease,letter-spacing .25s ease;
+  }
+  .submit-bar:hover{background:var(--espresso-deep);letter-spacing:.16em}
+  .submit-bar:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+  .submit-bar[disabled]{opacity:.6;cursor:default;pointer-events:none}
+
+  .form-card.sent .live,
+  .form-card.sent .submit-bar{display:none}
+
+  /* ---------- success ---------- */
+  .done{display:none;position:relative;z-index:1;padding:38px 22px 40px;text-align:center}
   .done.on{display:block}
-  .form-card.sent .live{display:none}
+  .done .script{font-size:37px;margin-bottom:12px}
+  .done p{color:var(--ink-60);margin:0 auto;max-width:34ch;font-size:14.5px}
 
-  .done .script{font-size:36px;margin-bottom:14px}
-  .done p{color:var(--ink-60);margin:0 auto 8px;max-width:36ch}
-
-  .review{
-    margin:30px auto 0;
-    max-width:290px;
-  }
+  .review{margin:28px auto 0;max-width:280px}
   .review a{
     display:block;
     padding:18px 18px 16px;
@@ -429,68 +393,38 @@
     transition:border-color .22s ease,box-shadow .22s ease,transform .16s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .review a:hover{
-    border-color:var(--gold);
-    box-shadow:0 14px 30px -22px rgba(43,32,25,.7);
-  }
+  .review a:hover{border-color:var(--gold);box-shadow:0 14px 30px -22px rgba(43,32,25,.7)}
   .review a:active{transform:translateY(1px)}
   .review a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .review svg{display:block;width:100%;height:auto;max-width:186px;margin:0 auto}
+  .review svg{display:block;width:100%;height:auto;max-width:180px;margin:0 auto}
   .review .label{
-    display:block;
-    margin-top:14px;
-    font-size:12px;
-    font-weight:400;
-    letter-spacing:.14em;
-    text-transform:uppercase;
+    display:block;margin-top:14px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--terracotta);
-    text-align:center;
   }
   .review .sub{
-    display:block;
-    margin-top:5px;
-    font-size:11.5px;
-    color:var(--ink-40);
-    text-align:center;
-    letter-spacing:.01em;
-    text-transform:none;
+    display:block;margin-top:5px;
+    font-size:11.5px;color:var(--ink-40);
+    letter-spacing:.01em;text-transform:none;
   }
 
   .socials{
-    margin:34px auto 0;
-    padding-top:26px;
+    margin:30px auto 0;
+    padding-top:24px;
     border-top:1px solid var(--rule-soft);
-    max-width:340px;
+    max-width:330px;
   }
-  .socials-head{
-    margin:0 0 4px;
-    font-size:11px;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color:var(--ink-40);
-  }
-  .socials-why{
-    margin:0 0 18px;
-    font-size:13px;
-    color:var(--ink-60);
-  }
-  .socials-row{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-  }
+  .socials-head{margin:0 0 4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-40)}
+  .socials-why{margin:0 0 16px;font-size:13px;color:var(--ink-60)}
+  .socials-row{display:flex;flex-direction:column;gap:8px}
   .socials-row a{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
+    display:flex;align-items:center;justify-content:center;gap:9px;
     padding:13px 16px;
     border:1px solid var(--rule);
     border-radius:2px;
     text-decoration:none;
     color:var(--espresso);
     font-size:13px;
-    letter-spacing:.02em;
     background:var(--paper);
     -webkit-tap-highlight-color:transparent;
     transition:border-color .2s ease,background .2s ease,transform .14s ease;
@@ -501,101 +435,143 @@
   .socials-row svg{width:17px;height:17px;flex:none;fill:var(--terracotta)}
   .socials-row .handle{color:var(--ink-40);font-size:12px}
 
-  @media (min-width:480px){
-    .socials-row{flex-direction:row}
-    .socials-row a{flex:1;flex-direction:column;gap:7px;padding:14px 8px}
-    .socials-row .handle{display:none}
-  }
-
   .sign{
-    margin:30px 0 0;
+    margin:28px 0 0;
     font-family:var(--accent);
     font-style:italic;
     font-size:18px;
     color:var(--ink-60);
   }
 
-  /* ============ FOOTER ============ */
-  .foot{
-    text-align:center;
-    font-size:12px;
-    letter-spacing:.04em;
-    color:var(--ink-40);
-    line-height:1.9;
-    padding:0 16px calc(34px + env(safe-area-inset-bottom));
-  }
-  .foot a{
-    color:var(--ink-60);
-    text-decoration:none;
-    border-bottom:1px solid var(--rule);
-    padding:2px 0;
-  }
-  .foot a:hover{color:var(--terracotta);border-color:var(--terracotta)}
-  .foot .branches{letter-spacing:.13em;text-transform:uppercase;font-size:10.5px}
-  .foot .sep{opacity:.4;padding:0 4px}
-
   /* ---------- entrance ---------- */
   .rise{opacity:0;transform:translateY(12px)}
   .go .rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) forwards}
-  .go .r1{animation-delay:.62s}
-  .go .r2{animation-delay:.72s}
-  .go .r3{animation-delay:.84s}
-  .go .r4{animation-delay:.96s}
-  .go .r5{animation-delay:1.06s}
-  .go .r6{animation-delay:1.16s}
+  .go .r1{animation-delay:.60s}
+  .go .r2{animation-delay:.70s}
+  .go .r3{animation-delay:.82s}
+  .go .r4{animation-delay:.94s}
+  .go .r5{animation-delay:1.04s}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  /* ============ ≥480px ============ */
-  @media (min-width:480px){
-    .hero{padding:32px 24px calc(32px + env(safe-area-inset-bottom))}
-    .crown{padding:38px 24px 32px}
-    .crown img{width:132px}
-    .inner{padding:38px 32px 38px}
-    h1{font-size:35px}
-    h2{font-size:24px}
-    .cta{display:inline-block;width:auto;padding:16px 42px;font-size:13.5px}
-    .rule i{width:70px}
-    .form-card{padding:40px 34px 36px}
-    .script{font-size:35px}
+  /* =========================================================
+     ≥560px
+     ========================================================= */
+  @media (min-width:560px){
+    .brand-panel{padding:56px 32px 56px}
+    .brand-panel img{width:138px}
+    h1{font-size:36px}
+    .form-panel{padding:0 24px calc(40px + env(safe-area-inset-bottom))}
+    .form-card{
+      max-width:600px;
+      margin:-30px auto 0;
+      border-radius:4px;
+      box-shadow:0 20px 50px -34px rgba(43,32,25,.55);
+    }
+    .form-scroll{padding:44px 38px 32px}
+    .done{padding:44px 38px 46px}
+    .socials-row{flex-direction:row}
+    .socials-row a{flex:1;flex-direction:column;gap:7px;padding:14px 8px}
+    .socials-row .handle{display:none}
     .scale{gap:7px}
     .scale svg{width:30px;height:30px}
-    .sheet{padding:8px 24px 48px}
+    .form-error{padding:0 38px}
+    .form-error:not(:empty){padding:16px 38px 0}
   }
 
-  /* ============ ≥768px ============ */
-  @media (min-width:768px){
-    body{font-size:16.5px}
-    .hero{padding:48px 24px}
-    .card,.form-card{max-width:620px}
-    .crown{padding:46px 32px 38px}
-    .crown img{width:152px}
-    .inner{padding:46px 52px 44px}
-    .eyebrow{font-size:11px;letter-spacing:.22em;margin-bottom:20px}
-    h1{font-size:44px;margin-bottom:20px}
-    h2{font-size:26px}
-    .ask{font-size:16px}
-    .rule{margin:36px 0 32px}
-    .form-card{padding:48px 52px 44px}
-    .script{font-size:40px}
+  /* =========================================================
+     ≥1000px — both views side by side
+     ========================================================= */
+  @media (min-width:1000px){
+    body{font-size:16px}
+
+    .split{
+      display:grid;
+      grid-template-columns:44% 56%;
+      min-height:100vh;
+      min-height:100dvh;
+    }
+
+    .brand-panel{
+      position:sticky;
+      top:0;
+      height:100vh;
+      height:100dvh;
+      display:flex;
+      flex-direction:column;
+      padding:48px 54px;
+      text-align:left;
+      overflow-y:auto;      /* short screens scroll instead of colliding */
+    }
+    /* auto margins centre the block and push the footer to the bottom,
+       without taking either out of the flow */
+    .brand-panel .brand-inner{margin:auto 0}
+    .brand-panel .edge{
+      position:absolute;
+      top:0;bottom:0;right:0;
+      width:1px;
+      background:linear-gradient(180deg,transparent,rgba(201,162,39,.5),transparent);
+      display:block;
+    }
+    .brand-panel img{margin:0;width:150px}
+    .hair{margin:26px 0 30px}
+    .lede{margin:0;max-width:34ch;font-size:15px}
+    h1{font-size:46px;margin-bottom:18px}
+    .brand-foot{
+      flex:none;
+      margin-top:32px;
+      padding-top:20px;
+    }
+
+    .form-panel{
+      display:flex;
+      align-items:center;
+      padding:56px 54px 56px 0;
+      background:var(--cream);
+    }
+    .form-card{
+      max-width:none;
+      width:100%;
+      margin:0 0 0 -54px;   /* overlap the panel edge, like the reference */
+      border-radius:5px;
+      box-shadow:0 30px 70px -40px rgba(43,32,25,.6);
+    }
+    .form-scroll{padding:50px 54px 34px}
+    .done{padding:54px 54px 52px}
+    .corner{width:120px;height:120px}
+    .script{font-size:38px}
     .q legend{font-size:15.5px}
     .scale{gap:9px}
     .scale svg{width:33px;height:33px}
-    .scale .num{font-size:11.5px}
-    .foot{font-size:12.5px;line-height:2}
-    .sheet{padding:8px 24px 56px}
+    .form-error{padding:0 54px}
+    .form-error:not(:empty){padding:18px 54px 0}
   }
 
-  @media (max-height:560px) and (orientation:landscape){
-    .hero{min-height:0;justify-content:flex-start;padding-top:24px}
-    .crown{padding:22px 20px 20px}
-    .crown img{width:104px}
-    .inner{padding:26px 22px 28px}
-    .rule{margin:20px 0 18px}
+  @media (min-width:1400px){
+    .brand-panel{padding:56px 84px}
+    .form-panel{padding-right:84px}
+    .form-scroll{padding:56px 64px 36px}
+    h1{font-size:52px}
+  }
+
+  /* laptops with limited height — 13" screens, browser chrome, zoom */
+  @media (min-width:1000px) and (max-height:820px){
+    .brand-panel{padding:36px 54px}
+    .brand-panel img{width:126px}
+    .hair{margin:20px 0 22px}
+    h1{font-size:38px;margin-bottom:14px}
+    .lede{font-size:14.5px}
+    .brand-foot{margin-top:24px;padding-top:16px}
+  }
+  @media (min-width:1000px) and (max-height:680px){
+    .brand-panel img{width:112px}
+    .hair{margin:16px 0 18px}
+    h1{font-size:32px}
+    .eyebrow{margin-bottom:10px}
   }
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .rise,.crown img{opacity:1;transform:none;animation:none !important}
+    .rise,.brand-panel img{opacity:1;transform:none;animation:none !important}
     .hair{transform:scaleX(1);animation:none !important}
     *{transition-duration:.01ms !important}
   }
@@ -605,7 +581,6 @@
 
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<!-- face set, referenced by every scale -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="f1" viewBox="0 0 32 32">
@@ -641,70 +616,69 @@
   </defs>
 </svg>
 
-<div class="shell">
+<div class="split">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <main class="card">
+  <!-- ============ VIEW 1 — thank you ============ -->
+  <aside class="brand-panel" id="brandPanel">
+    <div class="brand-inner">
+      <!-- On the live site swap the src for: /images/logo.png -->
+      <img id="logo" alt="Vivace" width="127" height="100"
+           src="data:image/png;base64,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">
+      <div class="hair"></div>
+      <p class="eyebrow rise r1">A note from all of us</p>
+      <h1 class="rise r2">Thank you for visiting <em>Vivace</em></h1>
+      <p class="lede rise r3">It was a pleasure having you with us. We hope you left feeling well looked after — and looking the way you hoped.</p>
+    </div>
 
-      <div class="crown" id="crown">
-        <!-- On the live site swap the src for: /images/logo.png -->
-        <img id="logo" alt="Vivace" width="127" height="100"
-             src="data:image/png;base64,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">
-        <div class="hair"></div>
+    <div class="brand-foot rise r5">
+      <div class="branches">Parklands · Riverside · Nakuru</div>
+      <div>
+        <a href="tel:+254116766666">0116 766666</a>
+        <span class="sep">·</span>
+        <a href="https://vivace.co.ke">vivace.co.ke</a>
       </div>
-
-      <div class="inner">
-        <p class="eyebrow rise r1">A note from all of us</p>
-        <h1 class="rise r2">Thank you for visiting <em>Vivace</em></h1>
-        <p class="lede rise r3">It was a pleasure having you with us. We hope you left feeling well looked after — and looking the way you hoped.</p>
-
-        <div class="rule rise r4"><i></i><b></b><i></i></div>
-
-        <h2 class="rise r4">How did we do?</h2>
-        <p class="ask rise r5">Your answers shape how we schedule, train and care for everyone who walks through our doors.</p>
-
-        <a class="cta rise r5" href="#feedback">Share your feedback</a>
-        <p class="timing rise r6">About 2 minutes · Your name is optional</p>
-
-        <p class="scroll-hint rise r6">The form is just below<span></span></p>
+      <div class="legal">
+        <span>&copy; <span id="year">2026</span> Vivace Cosmetics &amp; Laser Clinics. All rights reserved.</span>
+        <span class="credit">Design &amp; build by <a href="https://eugenecodes-portofolio.pages.dev" target="_blank" rel="noopener">Codepie</a></span>
       </div>
+    </div>
+    <span class="edge" aria-hidden="true"></span>
+  </aside>
 
-    </main>
-  </section>
-
-  <!-- ============ FORM ============ -->
-  <section class="sheet" id="feedback">
-    <div class="form-card" id="formCard">
+  <!-- ============ VIEW 2 — the form ============ -->
+  <main class="form-panel">
+    <div class="form-card rise r4" id="formCard">
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
 
       <div class="live">
-        <div class="form-head">
-          <p class="script">Customer Satisfaction</p>
-          <p class="kicker">Feedback form</p>
-          <hr>
+        <div class="form-scroll">
+
+          <div class="form-head">
+            <p class="script">Customer Satisfaction</p>
+            <p class="kicker">Feedback form</p>
+            <hr>
+          </div>
+
+          <p class="dear">Dear customer,</p>
+          <p class="intro">Thank you for taking the time to provide us with your valuable feedback. Your input helps us improve our services to better serve you.</p>
+
+          <p class="legend">Rate the following from <strong>1 to 5</strong>, where <strong>1</strong> is <strong>“Poor”</strong> and <strong>5</strong> is <strong>“Excellent”</strong>.</p>
+
+          <div class="progress">
+            <span id="progressText">0 of 5</span>
+            <span class="bar"><i id="progressBar"></i></span>
+          </div>
+
+          <div id="questions"></div>
+
+          <div class="comments">
+            <label for="comments">Please share any additional comments, suggestions, or feedback you have. <span class="opt">(optional)</span></label>
+            <textarea id="comments" rows="5" placeholder="Anything you'd like us to know…"></textarea>
+          </div>
+
         </div>
-
-        <p class="dear">Dear customer,</p>
-        <p class="intro">Thank you for taking the time to provide us with your valuable feedback. Your input helps us improve our services to better serve you.</p>
-
-        <p class="legend">Rate the following from <strong>1 to 5</strong>, where <strong>1</strong> is <strong>“Poor”</strong> and <strong>5</strong> is <strong>“Excellent”</strong>.</p>
-
-        <div class="progress">
-          <span id="progressText">0 of 5</span>
-          <span class="bar"><i id="progressBar"></i></span>
-        </div>
-
-        <div id="questions"></div>
-
-        <div class="comments">
-          <label for="comments">Please share any additional comments, suggestions, or feedback you have. <span class="opt">(optional)</span></label>
-          <textarea id="comments" rows="5" placeholder="Anything you'd like us to know…"></textarea>
-        </div>
-
-        <div class="submit-row">
-          <button class="cta" id="send" style="width:100%">Send my feedback</button>
-          <p class="form-error" id="formError" role="alert"></p>
-        </div>
+        <p class="form-error" id="formError" role="alert"></p>
       </div>
 
       <div class="done" id="done">
@@ -728,30 +702,20 @@
         <p class="sign">— The team at Vivace</p>
       </div>
 
+      <button class="submit-bar" id="send">Send my feedback</button>
     </div>
-  </section>
-
-  <div class="foot">
-    <div class="branches">Parklands · Riverside · Nakuru</div>
-    <div>
-      <a href="tel:+254116766666">0116 766666</a>
-      <span class="sep">·</span>
-      <a href="https://vivace.co.ke">vivace.co.ke</a>
-    </div>
-  </div>
+  </main>
 
 </div>
 
 <script>
 /* =========================================================
-   1 — SETTINGS. These three lines are all you need to edit.
+   1 — SETTINGS
    ========================================================= */
-var REVIEW_URL      = 'https://search.google.com/local/writereview?placeid=ChIJDe8CXZEXLxgRy7Fi3YztARY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2';  /* Google review link */
-var SUBMIT_ENDPOINT = '';                      /* e.g. '/api/feedback.php' — leave '' to preview without saving */
-var THANKS_DELAY    = 0;                       /* ms to wait before showing the thank-you state */
+var REVIEW_URL      = 'https://search.google.com/local/writereview?placeid=ChIJDe8CXZEXLxgRy7Fi3YztARY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2';
+var SUBMIT_ENDPOINT = '';   /* e.g. '/api/feedback.php' — leave '' to preview without saving */
+var THANKS_DELAY    = 0;
 
-/* Follow buttons. Fill in the URLs you want to use and delete the rest —
-   anything left blank is hidden automatically. */
 var SOCIALS = [
   { name: 'Instagram', handle: '@vivaceclinickenya', url: 'https://www.instagram.com/vivaceclinickenya/' },
   { name: 'TikTok',    handle: '@vivaceclinickenya', url: 'https://www.tiktok.com/@vivaceclinickenya' },
@@ -1296,12 +1260,12 @@ var confetti = (function () {
     }, 1200);
   }
 
-  document.getElementById('crown').addEventListener('click', function () {
+  document.getElementById('brandPanel').addEventListener('click', function () {
     confetti.reset();
     cannons(1800);
   });
 
-  /* ---------- build the questions ---------- */
+  /* ---------- questions ---------- */
   var QUESTIONS = [
     'How would you rate your arrival and initial greeting with us?',
     'How would you rate the way you were prepared for the procedure?',
@@ -1356,21 +1320,17 @@ var confetti = (function () {
   var barText = document.getElementById('progressText');
   var err = document.getElementById('formError');
 
-  function answered() {
-    var n = 0;
-    for (var i = 1; i <= 5; i++) if (document.querySelector('input[name="q' + i + '"]:checked')) n++;
-    return n;
-  }
-
   host.addEventListener('change', function () {
-    var n = answered();
+    var n = 0;
+    for (var i = 1; i <= 5; i++) {
+      if (document.querySelector('input[name="q' + i + '"]:checked')) {
+        n++;
+        document.getElementById('q' + i).classList.remove('missing');
+      }
+    }
     bar.style.width = (n / 5 * 100) + '%';
     barText.textContent = n + ' of 5';
     err.textContent = '';
-    for (var i = 1; i <= 5; i++) {
-      var q = document.getElementById('q' + i);
-      if (document.querySelector('input[name="q' + i + '"]:checked')) q.classList.remove('missing');
-    }
   });
 
   /* ---------- submit ---------- */
@@ -1401,7 +1361,7 @@ var confetti = (function () {
     var payload = {
       answers: answers,
       comments: document.getElementById('comments').value.trim(),
-      branch: params.get('branch') || '',      /* ?branch=parklands tags the response */
+      branch: params.get('branch') || '',
       source: params.get('src') || '',
       submittedAt: new Date().toISOString()
     };
@@ -1413,7 +1373,7 @@ var confetti = (function () {
       setTimeout(function () {
         document.getElementById('formCard').classList.add('sent');
         document.getElementById('done').classList.add('on');
-        document.getElementById('feedback').scrollIntoView({
+        document.getElementById('formCard').scrollIntoView({
           behavior: reduced ? 'auto' : 'smooth', block: 'center'
         });
         confetti.reset();
@@ -1467,6 +1427,9 @@ var confetti = (function () {
     });
     document.getElementById('socials').removeAttribute('hidden');
   })();
+
+  /* ---------- copyright year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---------- QR ---------- */
   document.getElementById('reviewLink').setAttribute('href', REVIEW_URL);
